@@ -3228,6 +3228,7 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+            cursor: auto;
             transform: translateY(.5rem) scale(.98);
             transition: opacity .22s ease, transform .28s cubic-bezier(.16,1,.3,1), visibility .22s ease;
         }
@@ -3236,10 +3237,6 @@
         .hero-detail-popup small { display: block; margin-bottom: .25rem; color: #b17f85; font-size: .57rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
         .hero-detail-popup strong { display: block; margin-bottom: .28rem; color: #655a53; font-size: .88rem; font-weight: 500; line-height: 1.45; }
         .hero-detail-popup p { margin: 0; color: #82766e; font-size: .68rem; font-weight: 300; line-height: 1.65; }
-        .hero-detail-link { display: inline-flex; align-items: center; gap: .38rem; margin-top: .48rem; color: #9a6f75; font-size: .64rem; font-weight: 500; text-decoration: none; letter-spacing: .01em; }
-        .hero-detail-link::after { content: '→'; transition: transform .2s ease; }
-        .hero-detail-link:hover::after, .hero-detail-link:focus-visible::after { transform: translateX(.2rem); }
-        .hero-detail-link:focus-visible { outline: 1px solid rgba(154,111,117,.55); outline-offset: .18rem; border-radius: .2rem; }
         @keyframes heroHotspotPulse {
             0% { transform: translate(-50%, -50%) scale(.65); opacity: .85; }
             75%,100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
@@ -3256,7 +3253,7 @@
         }
 
     </style>
-</head>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"></head>
 <body class="font-sans text-promklod-text overflow-x-hidden">
 
     <!-- SPLASH SCREEN INTRO -->
@@ -3291,48 +3288,47 @@
         <!-- Interactive details mapped to the completed room image -->
         <div id="hero-hotspots" class="hero-hotspot-layer" aria-label="รายละเอียดภายในห้องเด็ก">
             <button class="hero-hotspot" type="button" data-x="0.505" data-y="0.575"
-                data-image="assets/items/crib.webp" data-link="room-essentials/#crib"
+                data-image="assets/items/crib.webp"
                 data-title-th="เตียงเด็กแรกเกิด" data-desc-th="จุดพักผ่อนหลักที่วางให้เข้าถึงง่าย พร้อมระยะรอบเตียงที่ใช้งานได้จริง"
                 data-title-en="Newborn crib" data-desc-en="The main sleep zone, positioned for easy access with practical space around the crib." aria-label="เตียงเด็กแรกเกิด"></button>
             <button class="hero-hotspot" type="button" data-x="0.235" data-y="0.555"
-                data-image="assets/items/changing-table.webp" data-link="room-essentials/#changing-table"
+                data-image="assets/items/changing-table.webp"
                 data-title-th="โต๊ะเปลี่ยนผ้าอ้อม" data-desc-th="รวมพื้นที่เปลี่ยนผ้าอ้อมและของใช้จำเป็นไว้ในระยะมือ ลดการเดินหยิบของหลายจุด"
                 data-title-en="Changing station" data-desc-en="Keeps changing supplies within reach and reduces unnecessary movement around the room." aria-label="โต๊ะเปลี่ยนผ้าอ้อม"></button>
             <button class="hero-hotspot" type="button" data-x="0.342" data-y="0.595"
-                data-image="assets/items/nursing-chair.webp" data-link="room-essentials/#nursing-chair"
+                data-image="assets/items/nursing-chair.webp"
                 data-title-th="เก้าอี้ให้นมและพักผ่อน" data-desc-th="มุมนั่งที่รองรับร่างกายคุณแม่ เหมาะกับการให้นม อุ้มกล่อม และพักระหว่างวัน"
                 data-title-en="Nursing chair" data-desc-en="A supportive corner for feeding, soothing and resting comfortably throughout the day." aria-label="เก้าอี้ให้นมและพักผ่อน"></button>
-            <button class="hero-hotspot" type="button" data-x="0.885" data-y="0.585"
-                data-image="assets/items/storage.webp" data-link="room-essentials/#storage"
+            <button class="hero-hotspot" type="button" data-x="0.835" data-y="0.585"
+                data-image="assets/items/storage.webp"
                 data-title-th="ตู้จัดเก็บแบบมองเห็นง่าย" data-desc-th="แบ่งหมวดหมู่เสื้อผ้า ผ้าใช้ และของประจำวันให้หยิบสะดวก พร้อมลดความรกในห้อง"
                 data-title-en="Organised storage" data-desc-en="Clear categories for clothes, linens and daily items make the room easier to use and maintain." aria-label="ตู้จัดเก็บ"></button>
             <button class="hero-hotspot" type="button" data-x="0.430" data-y="0.430"
-                data-image="assets/items/decor.webp" data-link="room-essentials/#decor"
+                data-image="assets/items/decor.webp"
                 data-title-th="แสงและของตกแต่งที่พอดี" data-desc-th="แสงนุ่มและของตกแต่งช่วยสร้างบรรยากาศอบอุ่น โดยไม่รบกวนการใช้งานหลักของห้อง"
                 data-title-en="Soft lighting and décor" data-desc-en="Gentle lighting and simple décor add warmth without getting in the way of everyday use." aria-label="แสงและของตกแต่ง"></button>
-            <button class="hero-hotspot" type="button" data-x="0.220" data-y="0.465"
-                data-image="assets/items/skincare.webp" data-link="room-essentials/#skincare"
+            <button class="hero-hotspot" type="button" data-x="0.250" data-y="0.505"
+                data-image="assets/items/skincare.webp"
                 data-title-th="ผลิตภัณฑ์ดูแลผิวเด็ก" data-desc-th="จัดเฉพาะของที่ใช้จริงและวางแยกเป็นหมวด เพื่อลดการหยิบผิดเมื่อต้องดูแลลูกอย่างเร่งรีบ"
                 data-title-en="Baby skincare" data-desc-en="Everyday care products are kept together and clearly organised for quick, confident use." aria-label="ผลิตภัณฑ์ดูแลผิวเด็ก"></button>
-            <button class="hero-hotspot" type="button" data-x="0.145" data-y="0.845"
-                data-image="assets/items/essentials.webp" data-link="room-essentials/#daily-essentials"
+            <button class="hero-hotspot" type="button" data-x="0.150" data-y="0.900"
+                data-image="assets/items/essentials.webp"
                 data-title-th="ของใช้ประจำวันที่จำเป็น" data-desc-th="ขวดนม ผ้าอเนกประสงค์ หมอนรอง และตะกร้า ถูกคัดตามกิจวัตรของแต่ละครอบครัว"
                 data-title-en="Daily essentials" data-desc-en="Bottles, cloths, support pillows and baskets are selected around each family’s real routine." aria-label="ของใช้ประจำวันที่จำเป็น"></button>
             <button class="hero-hotspot" type="button" data-x="0.265" data-y="0.635"
-                data-image="assets/items/diaper-care.webp" data-link="room-essentials/#diaper-care"
+                data-image="assets/items/diaper-care.webp"
                 data-title-th="ชุดผ้าอ้อมและอุปกรณ์ดูแล" data-desc-th="เตรียมผ้าอ้อม ทิชชู และอุปกรณ์ชิ้นเล็กให้ครบในจุดเดียว เพื่อให้ช่วงเปลี่ยนผ้าอ้อมคล่องตัวขึ้น"
                 data-title-en="Diaper care set" data-desc-en="Diapers, wipes and small care items stay together so every change is quicker and smoother." aria-label="ชุดผ้าอ้อมและอุปกรณ์ดูแล"></button>
 
-            <div id="hero-detail-popup" class="hero-detail-popup" aria-live="polite">
+            <div id="hero-detail-popup" class="hero-detail-popup" role="status" aria-live="polite">
                 <img id="hero-detail-image" src="assets/items/crib.webp" alt="">
                 <div>
                     <small data-popup-label>Room detail</small>
                     <strong id="hero-detail-title"></strong>
                     <p id="hero-detail-desc"></p>
-                    <a id="hero-detail-link" class="hero-detail-link" href="room-essentials/#crib" data-link-th="ดูรายละเอียดชิ้นนี้" data-link-en="View this detail">ดูรายละเอียดชิ้นนี้</a>
                 </div>
             </div>
-            <div class="hero-hotspot-hint"><i></i><span data-hint-th="เลื่อนเมาส์หรือแตะจุด แล้วกดดูรายละเอียด" data-hint-en="Hover or tap a point, then open details">เลื่อนเมาส์หรือแตะจุด แล้วกดดูรายละเอียด</span></div>
+            <div class="hero-hotspot-hint"><i></i><span data-hint-th="เลื่อนเมาส์หรือแตะจุด เพื่อดูรายละเอียด" data-hint-en="Hover or tap a point to view details">เลื่อนเมาส์หรือแตะจุด เพื่อดูรายละเอียด</span></div>
         </div>
 
 
@@ -3391,7 +3387,7 @@
                         </div>
                         <h3 id="package-active-title" class="package-ref-title">Baby Nest</h3>
                         <p id="package-active-subtitle" class="package-ref-subtitle">รังแรกแสนอบอุ่นของลูกน้อย</p>
-                        <a id="package-detail-link" class="package-ref-detail-link" href="/baby-nest/">
+                        <a id="package-detail-link" class="package-ref-detail-link" href="baby-nest/">
                             <span data-i18n="packageDetailLink">ดูรายละเอียดเพิ่มเติม</span>
                             <span class="package-ref-detail-arrow" aria-hidden="true">↗</span>
                         </a>
@@ -3585,7 +3581,7 @@
                     desc: 'เหมาะสำหรับการจัดมุมหรือห้องพื้นฐาน เน้นของจำเป็น ใช้งานง่าย และพร้อมต้อนรับสมาชิกตัวน้อยอย่างสบายใจ',
                     bullets: ['ลิสต์ของจำเป็นที่เริ่มใช้ได้จริง', 'จัดมุมหรือห้องพื้นฐานให้ลงตัว', 'เหมาะกับครอบครัวที่เริ่มต้นแบบคุมงบ'],
                     formValue: 'Baby Nest',
-                    detailUrl: '/baby-nest/'
+                    detailUrl: 'baby-nest/'
                 },
                 bloom: {
                     theme: 'bloom',
@@ -3596,7 +3592,7 @@
                     desc: 'วางแผนพื้นที่และของใช้ให้รองรับช่วงแรกเกิด รวมถึงปรับใช้ต่อได้เมื่อลูกน้อยเติบโตขึ้นอย่างเป็นธรรมชาติ',
                     bullets: ['เหมาะกับครอบครัวที่อยากวางแผนระยะยาว', 'บาลานซ์ทั้งฟังก์ชันและความสวยงาม', 'พร้อมปรับต่อได้เมื่อเจ้าตัวน้อยโตขึ้น'],
                     formValue: 'Baby Bloom',
-                    detailUrl: '/baby-bloom/'
+                    detailUrl: 'baby-bloom/'
                 },
                 dream: {
                     theme: 'dream',
@@ -3607,7 +3603,7 @@
                     desc: 'ดูแลภาพรวมอย่างครบถ้วน ทั้งการใช้งาน บรรยากาศ และรายละเอียดที่สะท้อนสไตล์ของครอบครัว พร้อมความรู้สึกพิเศษในทุกมุม',
                     bullets: ['ดีไซน์ครบทั้งภาพรวมและรายละเอียด', 'เหมาะกับคนที่อยากได้ห้องพร้อมใช้งานแบบเต็มรูปแบบ', 'สร้างบรรยากาศอบอุ่นและน่าจดจำ'],
                     formValue: 'Baby Dream',
-                    detailUrl: '/baby-dream/'
+                    detailUrl: 'baby-dream/'
                 },
                 choice: {
                     theme: 'choice',
@@ -3618,7 +3614,7 @@
                     desc: 'สำหรับครอบครัวที่อยากคุมการจัดวางด้วยตัวเอง แต่ยังอยากได้แนวทางที่ชัดเจน เราช่วยคัดลิสต์ วางไอเดีย และให้คุณนำไปจัดต่อได้ตามจังหวะของตัวเอง',
                     bullets: ['ได้ลิสต์และแนวทางไปจัดต่อเอง', 'ยืดหยุ่น เหมาะกับคนชอบค่อย ๆ ทำ', 'ช่วยคุมงบและตัดสินใจซื้อของได้ง่ายขึ้น'],
                     formValue: 'Baby Choice',
-                    detailUrl: '/baby-choice/'
+                    detailUrl: 'baby-choice/'
                 }
             },
             en: {
@@ -3631,7 +3627,7 @@
                     desc: 'Ideal for a practical baby corner or essential room setup, focused on what you truly need from day one.',
                     bullets: ['A practical essentials list', 'A simple baby corner or room setup', 'Great for families starting with a careful budget'],
                     formValue: 'Baby Nest',
-                    detailUrl: '/baby-nest/'
+                    detailUrl: 'baby-nest/'
                 },
                 bloom: {
                     theme: 'bloom',
@@ -3642,7 +3638,7 @@
                     desc: 'A flexible room and product plan that supports the newborn stage and continues to adapt as your baby grows.',
                     bullets: ['Designed for families planning ahead', 'Balances function and visual warmth', 'Easy to adapt as your baby grows'],
                     formValue: 'Baby Bloom',
-                    detailUrl: '/baby-bloom/'
+                    detailUrl: 'baby-bloom/'
                 },
                 dream: {
                     theme: 'dream',
@@ -3653,7 +3649,7 @@
                     desc: 'A complete setup that brings together function, atmosphere and details that reflect your family’s style.',
                     bullets: ['A complete room concept and setup', 'Best for families wanting a full-service experience', 'Adds warmth, identity and thoughtful details'],
                     formValue: 'Baby Dream',
-                    detailUrl: '/baby-dream/'
+                    detailUrl: 'baby-dream/'
                 },
                 choice: {
                     theme: 'choice',
@@ -3664,7 +3660,7 @@
                     desc: 'For families who want to arrange the room themselves while still having a clear direction. We help with the shortlist and ideas, and you can style the room at your own pace.',
                     bullets: ['Get a curated list and setup direction', 'Flexible for families who prefer to do it gradually', 'Makes budgeting and shopping decisions easier'],
                     formValue: 'Baby Choice',
-                    detailUrl: '/baby-choice/'
+                    detailUrl: 'baby-choice/'
                 }
             }
         };
