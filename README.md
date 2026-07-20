@@ -2,12 +2,12 @@
 
 ## Main pages
 - `index.html` — Home and interactive hero
-- `about-us/` — Concise About page
-- `packages/` — Package comparison
-- `baby-nest/`, `baby-bloom/`, `baby-dream/`, `baby-choice/` — Package detail pages
-- `contact/` — Consultation form that opens the visitor’s email app
-- `faq/` — Frequently asked questions
-- `privacy-policy/` — Privacy information
+- `about-us.html/` — Concise About page
+- `packages.html/` — Package comparison
+- `baby-nest.html/`, `baby-bloom/`, `baby-dream/`, `baby-choice/` — Package detail pages
+- `contact.html/` — Consultation form that opens the visitor’s email app
+- `faq.html/` — Frequently asked questions
+- `privacy-policy.html/` — Privacy information
 - `404.html` — Not-found page
 
 ## Hero popup items
