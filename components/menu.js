@@ -1,17 +1,14 @@
 (() => {
   const scriptElement = document.currentScript || [...document.scripts].find((s) => s.src.includes('/components/menu.js'));
   const scriptRoot = new URL('../', scriptElement?.src || location.href);
-  const isFile = location.protocol === 'file:';
   const hrefFor = (route, hash = '') => {
-    if (!isFile) return `${route}${hash}`;
     const map = {
       '/': 'index.html',
-      '/about-us/': 'about-us/index.html',
-      '/packages/': 'packages/index.html',
-      '/room-essentials/': 'room-essentials/index.html',
-      '/contact/': 'contact/index.html',
-      '/faq/': 'faq/index.html',
-      '/privacy-policy/': 'privacy-policy/index.html'
+      '/about-us/': 'about-us.html',
+      '/packages/': 'packages.html',
+      '/contact/': 'contact.html',
+      '/faq/': 'faq.html',
+      '/privacy-policy/': 'privacy-policy.html'
     };
     return new URL((map[route] || route.replace(/^\//,'')) + hash, scriptRoot).href;
   };
@@ -33,14 +30,13 @@
   }
 
   const labels = {
-    th:{home:'หน้าแรก',about:'เกี่ยวกับเรา',packages:'แพ็กเกจ',essentials:'ของใช้ในห้อง',contact:'ติดต่อเรา',open:'เปิดเมนู',skip:'ข้ามไปยังเนื้อหา'},
-    en:{home:'Home',about:'About',packages:'Packages',essentials:'Room essentials',contact:'Contact',open:'Open menu',skip:'Skip to content'}
+    th:{home:'หน้าแรก',about:'เกี่ยวกับเรา',packages:'แพ็กเกจ',contact:'ติดต่อเรา',open:'เปิดเมนู',skip:'ข้ามไปยังเนื้อหา'},
+    en:{home:'Home',about:'About',packages:'Packages',contact:'Contact',open:'Open menu',skip:'Skip to content'}
   };
   const pathKey = () => {
     const p = location.pathname.toLowerCase();
     if (p.includes('about-us')) return 'about';
     if (p.includes('packages') || p.includes('baby-nest') || p.includes('baby-bloom') || p.includes('baby-dream') || p.includes('baby-choice')) return 'packages';
-    if (p.includes('room-essentials')) return 'essentials';
     if (p.includes('contact')) return 'contact';
     return 'home';
   };
@@ -49,7 +45,7 @@
     connectedCallback(){
       if(this.dataset.ready)return;this.dataset.ready='true';
       const lang=localStorage.getItem('promklod-lang')==='en'?'en':'th';document.documentElement.lang=lang;
-      this.innerHTML=`<a class="pk-skip" href="#main-content" data-skip></a><nav id="main-nav" class="pk-nav" aria-label="Main navigation"><div class="pk-nav-inner"><a class="pk-brand" href="${hrefFor('/')}">PROMKLOD</a><div class="pk-menu-links"><a class="nav-link" data-menu-key="home" href="${hrefFor('/')}"></a><a class="nav-link" data-menu-key="about" href="${hrefFor('/about-us/')}"></a><a class="nav-link" data-menu-key="packages" href="${hrefFor('/packages/')}"></a><a class="nav-link" data-menu-key="essentials" href="${hrefFor('/room-essentials/')}"></a><a class="nav-link" data-menu-key="contact" href="${hrefFor('/contact/')}"></a></div><div class="pk-menu-actions"><div class="language-switch" aria-label="Language"><button class="lang-btn" type="button" data-lang="th">TH</button><button class="lang-btn" type="button" data-lang="en">EN</button></div></div><div class="pk-mobile-actions"><div class="language-switch"><button class="lang-btn" type="button" data-lang="th">TH</button><button class="lang-btn" type="button" data-lang="en">EN</button></div><button class="pk-menu-toggle" type="button" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div><div class="pk-mobile-panel" aria-hidden="true"><a data-menu-key="home" href="${hrefFor('/')}"></a><a data-menu-key="about" href="${hrefFor('/about-us/')}"></a><a data-menu-key="packages" href="${hrefFor('/packages/')}"></a><a data-menu-key="essentials" href="${hrefFor('/room-essentials/')}"></a><a data-menu-key="contact" href="${hrefFor('/contact/')}"></a></div></div></nav>`;
+      this.innerHTML=`<a class="pk-skip" href="#main-content" data-skip></a><nav id="main-nav" class="pk-nav" aria-label="Main navigation"><div class="pk-nav-inner"><a class="pk-brand" href="${hrefFor('/')}">PROMKLOD</a><div class="pk-menu-links"><a class="nav-link" data-menu-key="home" href="${hrefFor('/')}"></a><a class="nav-link" data-menu-key="about" href="${hrefFor('/about-us/')}"></a><a class="nav-link" data-menu-key="packages" href="${hrefFor('/packages/')}"></a><a class="nav-link" data-menu-key="contact" href="${hrefFor('/contact/')}"></a></div><div class="pk-menu-actions"><div class="language-switch" aria-label="Language"><button class="lang-btn" type="button" data-lang="th">TH</button><button class="lang-btn" type="button" data-lang="en">EN</button></div></div><div class="pk-mobile-actions"><div class="language-switch"><button class="lang-btn" type="button" data-lang="th">TH</button><button class="lang-btn" type="button" data-lang="en">EN</button></div><button class="pk-menu-toggle" type="button" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div><div class="pk-mobile-panel" aria-hidden="true"><a data-menu-key="home" href="${hrefFor('/')}"></a><a data-menu-key="about" href="${hrefFor('/about-us/')}"></a><a data-menu-key="packages" href="${hrefFor('/packages/')}"></a><a data-menu-key="contact" href="${hrefFor('/contact/')}"></a></div></div></nav>`;
       const active=pathKey();this.querySelectorAll('[data-menu-key]').forEach(a=>{a.classList.toggle('is-active',a.dataset.menuKey===active);if(a.dataset.menuKey===active)a.setAttribute('aria-current','page')});
       const nav=this.querySelector('#main-nav');const update=()=>nav.classList.toggle('is-scrolled',scrollY>80);update();addEventListener('scroll',update,{passive:true});
       const toggle=this.querySelector('.pk-menu-toggle'),panel=this.querySelector('.pk-mobile-panel');toggle?.addEventListener('click',()=>{const open=!panel.classList.contains('is-open');panel.classList.toggle('is-open',open);panel.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open))});

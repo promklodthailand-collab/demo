@@ -18,5 +18,3 @@ Large PNG files were converted to semantic WebP assets to improve loading speed 
 
 ## Contact form
 No server endpoint was supplied. The form therefore opens `mailto:hello@promklod.com` transparently and does not pretend to save or submit data to a database. Replace the email address in `index.html`, `contact/index.html`, `components/footer.js`, and `privacy-policy/index.html` if needed.
-
-- `room-essentials/` — รายละเอียด 8 องค์ประกอบจาก Hero Banner พร้อมลิงก์ตรงแบบ Anchor
